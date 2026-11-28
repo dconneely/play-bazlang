@@ -1,6 +1,6 @@
 ---
 status: "accepted"
-date: 2026-09-03
+date: 2026-11-28
 decision-makers: David Conneely
 ---
 
@@ -46,11 +46,12 @@ after.
 
 ## Decision Outcome
 
-Chosen option: **adopt Prettier**, configured via `.prettierrc.json` - not CLI flags on the hook
-line - scoping `proseWrap: "always"`, `printWidth: 100` and `embeddedLanguageFormatting: "off"` to
-`*.md`. Prettier complements `markdownlint-cli2` rather than replacing it: a formatter (wrapping,
-table alignment) and a linter (structural rules Prettier doesn't check at all - `MD024`, `MD032`,
-and the rest of the enabled default set) are different jobs.
+Chosen option: **adopt Prettier**, through the owner's shared `format-markdown` hook, whose config
+file sets `proseWrap: "always"`, `printWidth: 100` and `embeddedLanguageFormatting: "off"`, with
+markdownlint-cli2 run by the same repository's `lint-markdown`. Prettier complements
+`markdownlint-cli2` rather than replacing it: a formatter (wrapping, table alignment) and a linter
+(structural rules Prettier doesn't check at all - `MD024`, `MD032`, and the rest of the enabled
+default set) are different jobs.
 
 This record settles the trade-off. The one-time bulk reformat this decision required touched every
 `*.md` file that was not already compliant, including several `docs/decisions/*.md` records already

@@ -127,7 +127,7 @@ class ExampleProgramTest extends BaseProgramTest {
         """
         10 DIM A$(5, 10)
         20 LET A$(1)="ZIGGY"
-        30 LET A$(2)="DAVID"
+        30 LET A$(2)="DORIS"
         40 LET A$(3)="ALBERT"
         50 LET A$(4)="YORICK"
         60 LET A$(5)="CHARLIE"
@@ -148,7 +148,7 @@ class ExampleProgramTest extends BaseProgramTest {
         SORTED NAMES:
         ALBERT   \s
         CHARLIE  \s
-        DAVID    \s
+        DORIS    \s
         YORICK   \s
         ZIGGY    \s
         """);

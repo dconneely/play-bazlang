@@ -12,24 +12,6 @@ repos:
         pass_filenames: false
         types: [java]
 
-      # Formatter, not linter - complements markdownlint-cli2 below (Prettier doesn't catch
-      # MD024/MD032 and the rest; markdownlint-cli2's MD013 has no auto-fix). `local`, not
-      # `pre-commit/mirrors-prettier`: that mirror is stale (v3.1.0), so pinning the exact version
-      # via npx instead.
-      #
-      # Config lives in .prettierrc.json, not flags here (CLI flags alone silently wrapped nothing
-      # - see ADR-0008). printWidth there MUST match MD013's own line_length in
-      # .markdownlint-cli2.jsonc - change one, change both.
-      #
-      # `*emphasis*` becomes `_emphasis_` on first run and forever after - no config option to
-      # avoid it; ADR-0008 accepts the one-time bulk rewrite as the cost.
-      - id: prettier-markdown
-        name: Prettier (auto-format Markdown)
-        language: system
-        entry: npx --yes prettier@3.9.6 --write
-        pass_filenames: true
-        types: [markdown]
-
       - id: compile
         name: Compile
         language: system
@@ -58,17 +40,41 @@ repos:
         entry: '^## Status$'
         files: ^docs/decisions/
 
-      # `.sh` is a promise: POSIX sh, runnable under dash/ash, not just bash - see scripts/bazlang,
-      # check-links.sh, coverage-summary.sh for the current examples, all `dash -n`-checked as part
-      # of writing them. A script that genuinely needs bash (arrays, [[, etc.) is welcome to exist -
-      # name it `.bash` instead so shellcheck (below), which picks its dialect up from each file's
-      # own shebang, checks it against the right rules rather than silently accepting bash syntax
-      # under a `.sh` name that implies POSIX portability it doesn't have.
+  # The owner's shared hooks. format-markdown (Prettier) and lint-markdown (markdownlint-cli2) carry
+  # their own config: prose wrapped at 100 columns and markdownlint's default rules (ADR-0008).
+  # format-markdown runs first, since lint-markdown can't fix long lines. lint-commit-msg applies
+  # commitlint's Conventional Commits rules unchanged, lower-case subject included.
+  # sh-scripts-are-posix fails a `.sh` file whose shebang names Bash, since shellcheck (below) takes
+  # its dialect from the shebang; name a Bash script `.bash`. check-pii rejects personal details in
+  # the staged diff and the commit message. Its skips are the owner's name and handle where they
+  # belong: the licence, the decisions index's decision-makers column, CODEOWNERS and links to
+  # doc-kit. The Java package name is allowed by each machine's patterns file instead, since a
+  # skip can't cover a path. check-pii-files and check-pii-history run by hand:
+  # `prek run --stage manual check-pii-files --all-files`, and the same for check-pii-history.
+  - repo: https://github.com/dconneely/hooks
+    rev: e9bbf7281329b0bc3d8a3ee3864b932d1f7c2cc4 # frozen: v0.3.0
+    hooks:
+      - id: lint-commit-msg
+      - id: format-markdown
+      - id: lint-markdown
       - id: sh-scripts-are-posix
-        name: ".sh scripts must not declare a bash shebang (use .bash for bash-specific scripts)"
-        language: pygrep
-        entry: '^#!.*\bbash\b'
-        files: \.sh$
+      - &check-pii
+        id: check-pii
+        args:
+          - --skip-line
+          - 'LICENCE:^Copyright \(c\) [0-9]{4} [A-Z][a-z]+ [A-Z][a-z]+\.$'
+          - --skip-line
+          - 'docs/decisions/README\.md:^\| \[ADR-[0-9]{4}\]'
+          - --skip-line
+          - '\.github/CODEOWNERS:^\*[[:blank:]]+@[a-z]+$'
+          - --skip-line
+          - 'docs/decisions/[^/]+\.md:github\.com/[a-z]+/doc-kit/'
+      - <<: *check-pii
+        id: check-pii-msg
+      - <<: *check-pii
+        id: check-pii-files
+      - <<: *check-pii
+        id: check-pii-history
 
   # gitleaks-system, not the default gitleaks, which builds the binary from source with Go on
   # first run: that produces an unsigned, reputation-less executable in AppData, which Windows
@@ -103,13 +109,6 @@ repos:
         args: [--fix=lf]
         exclude: \.bat$
 
-  # Line-length gate only - see .markdownlint-cli2.jsonc. MD013 has no auto-fix in any markdownlint
-  # implementation, so this reports and does not rewrap - Prettier above does that half now.
-  - repo: https://github.com/DavidAnson/markdownlint-cli2
-    rev: v0.23.2
-    hooks:
-      - id: markdownlint-cli2
-
   # scripts/bazlang, check-links.sh, and coverage-summary.sh are the hand-authored shell scripts
   # here; gradlew is Gradle-vendored boilerplate, not ours to fix shellcheck findings in.
   # No `files:` pattern needed for scripts/bazlang despite having no .sh extension - `types:
@@ -120,16 +119,6 @@ repos:
     hooks:
       - id: shellcheck
         exclude: ^gradlew$
-
-  # Conventional Commits, on the commit-msg stage. No `args:` - left at the hook's own built-in
-  # default type list (build, chore, ci, docs, feat, fix, perf, refactor, revert, style, test),
-  # shared across every pre-commit-managed repo in this workspace rather than a repo-specific
-  # subset: one fewer list to keep in sync.
-  - repo: https://github.com/compilerla/conventional-pre-commit
-    rev: v4.4.0
-    hooks:
-      - id: conventional-pre-commit
-        stages: [commit-msg]
 
   # Link rot, on demand only: `pre-commit run --hook-stage manual lychee`. Deliberately NOT on
   # commit - external hosts fail for reasons unrelated to the change under review, and a hook that
