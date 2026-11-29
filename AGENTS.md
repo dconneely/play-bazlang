@@ -40,37 +40,30 @@ fixed seed) wherever `RND` is used. Match this rather than inventing a different
 
 ## Documentation
 
-[`DOC-MAP.md`](DOC-MAP.md) is the map: it says which file a given fact belongs in. Read it before
-writing anything down.
+Read `DOC-MAP.md` first; it says where each fact belongs.
 
-When documents disagree, tense settles it:
-
-- `docs/spec/README.md` - present tense, authoritative about what BazLang does now.
-- `CHANGELOG.md` - past tense. What changed, never what is true today.
-- `docs/plan/README.md` - intent. Nothing described in it exists yet.
-- `docs/decisions/` - why: decision records; only `accepted` ones bind.
-- `docs/quirks.md` - deliberate deviations. **Do not "fix" anything listed here.**
-- `docs/research/` - sourced findings with confidence levels.
-- `docs/testing.md` - test strategy, and what is deliberately not covered.
+- `docs/quirks.md` - deliberate deviations. **Never "fix" these.**
 
 Before you edit:
 
-- The specification follows the work. Change it because behaviour changed, not because it would read
-  better. Its purpose and scope are not yours to revise.
-- An agent may create a decision record as `proposed`, by copying `docs/decisions/0000-template.md`
-  rather than an existing record, and may revise a `proposed` record. Accepting, rejecting,
-  reopening, deprecating or deleting a record needs the owner's explicit permission, asked for
-  first. The owner may also approve a combine of records; absorbed records become `deprecated` and
-  link to the surviving record. Never change a status or edit an accepted record without that
-  permission.
-- On accepting, set `decision-makers` and `date` (today).
-- Cite records as `ADR-NNNN`, and another repository's record by a link. Fix every citation a change
-  makes untrue in the same commit.
-- After creating or changing a record, run `sh tools/doc-kit-index-decisions.sh` to regenerate
-  `docs/decisions/README.md`.
-- Delete completed `docs/plan/README.md` entries rather than marking them done.
-- Write the least that is true: no history or account of how you got there, in documents or code
-  comments.
+- Change the specification only to match behaviour, and tell the owner. Purpose and scope aren't
+  yours to revise.
+- Log each user-visible change in `CHANGELOG.md`, under `## Unreleased`, as you make it.
+- You may create a decision record as `proposed`, copying `docs/decisions/0000-template.md` rather
+  than an existing record, and change a `proposed` one. **Accepting, rejecting, reopening
+  (`accepted` to `proposed`), deprecating and deleting a record each need the owner's explicit
+  permission, asked for first; being told one was agreed or settled is not that permission. Changing
+  any word of an accepted record, a path included, means reopening it.** This is absolute.
+- On accepting, set `decision-makers` and `date`. Undo a rejected change to a reopened record by
+  restoring its accepted version.
+- After creating or changing a record, run `sh tools/doc-kit-index-decisions.sh` to regenerate the
+  decisions index, if kept.
+- Delete finished plan entries; don't mark them done.
+- Adding a document means updating `DOC-MAP.md` in the same commit.
+
+## Decision records and comments here
+
+- The owner may approve a combine of records; absorbed records become `deprecated` and link to the
+  surviving record. Never change a status or edit an accepted record without the owner's permission.
 - A code comment states why the code is as it is now. History goes in the commit message; a reason
   spanning more than one site goes in a decision record the comment names.
-- Adding a document means updating `DOC-MAP.md` in the same commit.

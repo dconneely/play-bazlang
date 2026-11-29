@@ -1,6 +1,6 @@
 ---
 status: "accepted"
-date: 2026-01-05
+date: 2026-11-29
 decision-makers: David Conneely
 ---
 
@@ -37,4 +37,4 @@ argument-binding tightness, and the statement/REPL-command split are all readabl
 - Bad, because a contributor needs to learn ANTLR's grammar syntax and generated-parser model, not
   just Java, to touch the parser.
 - Neutral: the generated `BazLangLexer`/`BazLangParser` classes are build output, never
-  hand-edited - see `DOC-MAP.md` Rules 3 and 4.
+  hand-edited - see the `DOC-MAP.md` rules on machine-readable contracts and generated views.

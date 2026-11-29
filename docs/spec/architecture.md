@@ -13,8 +13,9 @@ implementers** (including LLM agents modifying the code). Language-level behavio
 BazLang uses ANTLR 4 to generate its lexer and parser from a declarative grammar file
 (`app-bazlang/src/main/antlr/BazLang.g4`) - why ANTLR over a hand-written parser is
 [ADR-0006](../decisions/0006-use-antlr-for-the-grammar.md). This section covers the grammar's key
-patterns; the grammar file itself is the machine-readable source of truth for syntax - see
-`DOC-MAP.md` Rules 3 and 4 - so nothing here may restate a production, only explain it.
+patterns; the grammar file itself is the machine-readable source of truth for syntax - see the
+`DOC-MAP.md` rules on machine-readable contracts and generated views - so nothing here may restate a
+production, only explain it.
 
 ### Key grammar patterns
 
