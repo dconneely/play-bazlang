@@ -22,23 +22,15 @@ repos:
       # Checkstyle, PMD, SpotBugs, and test are omitted - too slow for pre-commit; `./gradlew build`
       # already runs all of them via the `check` task.
 
-      # MADR status values are lowercase (proposed | accepted | rejected | deprecated, per
-      # docs/decisions/0000-template.md and DOC-MAP.md). `Deprecated` is deliberately absent from
-      # the alternation: it's also a Keep a Changelog category name (DOC-MAP.md's own CHANGELOG.md
-      # description uses it in backticks), so matching it would flag a legitimate line.
+  # The documentation kit's structure check and its three pattern checks on decision records and
+  # banners, pinned to the release the adoption record (ADR-0011) names.
+  - repo: https://github.com/dconneely/doc-kit
+    rev: ad85be80ae5897662e9d5547730635720b9624e3 # frozen: v0.14.3
+    hooks:
+      - id: doc-kit-check
       - id: lowercase-adr-status
-        name: "ADR statuses are lowercase (MADR spelling)"
-        language: pygrep
-        entry: 'Superseded by ADR-|`(Accepted|Proposed|Rejected)`'
-        files: ^docs/decisions/
-
-      # This project's ADRs use MADR front-matter (a `status:` field), not the older
-      # Michael Nygard-style "## Status" section.
       - id: no-nygard-status-section
-        name: "ADRs use MADR front-matter, not a Status section"
-        language: pygrep
-        entry: '^## Status$'
-        files: ^docs/decisions/
+      - id: no-template-banner
 
   # The owner's shared hooks. format-markdown (Prettier) and lint-markdown (markdownlint-cli2) carry
   # their own config: prose wrapped at 100 columns and markdownlint's default rules (ADR-0008).
