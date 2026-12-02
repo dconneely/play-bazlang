@@ -5,7 +5,7 @@ All notable changes to this project are documented here, following
 Entries describe effects users can see, under `Added`, `Changed`, `Deprecated`, `Removed`, `Fixed`
 or `Security` - never internal refactors.
 
-## Unreleased
+## [Unreleased]
 
 ### Added
 

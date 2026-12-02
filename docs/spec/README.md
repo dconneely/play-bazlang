@@ -9,7 +9,8 @@ document, because BazLang programmers, interpreter implementers, and MCP client 
 organised differently.
 
 Requirement keywords - MUST, MUST NOT, SHOULD, SHOULD NOT, MAY - are used as defined in
-[RFC 2119](https://www.rfc-editor.org/rfc/rfc2119) where the member documents use them.
+[RFC 2119](https://www.rfc-editor.org/rfc/rfc2119) where the member documents use them. Use them for
+requirement strength; do not use them decoratively.
 
 ## 1. Scope
 

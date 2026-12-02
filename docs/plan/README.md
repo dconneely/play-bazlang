@@ -3,8 +3,8 @@
 Single ranked backlog, most important first. Entries are **deleted** when done, never annotated - a
 plan that accumulates completed items stops being read.
 
-Each entry is a heading, a tag line, then **one paragraph**. No design; anything longer needs a task
-note or an ADR. If you keep task notes under `docs/plan/`, copy `0000-template.md` for the optional
+Each entry is a heading, a tag line, then **one paragraph**. No design; anything longer needs an ADR
+or a plan note beside this file. If you keep plan notes, copy `0000-template.md` for the optional
 starting shape.
 
 - **Type** - `bug`, `debt`, `feature` or `docs`.
@@ -69,9 +69,9 @@ Extract a shared resolver so the read and write paths cannot drift apart.
 
 **Type:** debt - **Importance:** medium - **Effort:** medium
 
-See [the task note](plan/split-statement-executor.md) - `StatementExecutor` mixes statement dispatch
-with `APLAY` thread management, raster algorithms, `PRINT` layout and duplicated BREAK-polling
-waits, and already works around PMD's `ExcessiveImports` limit.
+See [the plan note](split-statement-executor.md) - `StatementExecutor` mixes statement dispatch with
+`APLAY` thread management, raster algorithms, `PRINT` layout and duplicated BREAK-polling waits, and
+already works around PMD's `ExcessiveImports` limit.
 
 ## Prune source comments against the new comment rule
 
@@ -276,17 +276,17 @@ those two `ThreadLocal`s.
 
 **Type:** feature - **Importance:** low - **Effort:** medium
 
-See [the task note](plan/true-concurrent-program-execution.md) - sequential reuse of a compiled
-`Program` across `EvalState`s is done (`EvalState(Program)`, `Program` now the id authority); this
-item is the narrower remaining gap - two sessions actually executing the same `Program` on separate
-threads at once, which `ProgramLine.cachedFlatStatements`'s unsynchronized lazy-init doesn't yet
-support. Revisit only if a concrete need for true concurrency (not just reuse) appears.
+See [the plan note](true-concurrent-program-execution.md) - sequential reuse of a compiled `Program`
+across `EvalState`s is done (`EvalState(Program)`, `Program` now the id authority); this item is the
+narrower remaining gap - two sessions actually executing the same `Program` on separate threads at
+once, which `ProgramLine.cachedFlatStatements`'s unsynchronized lazy-init doesn't yet support.
+Revisit only if a concrete need for true concurrency (not just reuse) appears.
 
 ## Define which operations force a terminal render
 
 **Type:** debt - **Importance:** medium - **Effort:** low
 
-See [the task note](plan/terminal-render-policy.md) - `FAST` doesn't reliably stop rendering
+See [the plan note](terminal-render-policy.md) - `FAST` doesn't reliably stop rendering
 (`INKEY$`/`UINKEY$`, `INPUT` and every `PRINT`'s trailing flush can still render mid-frame), the
 rule isn't written down anywhere, and each `INKEY$` poll blocks for up to 1ms when no key is
 waiting.
