@@ -23,7 +23,7 @@ repos:
       # already runs all of them via the `check` task.
 
   # The documentation kit's structure check and its three pattern checks on decision records and
-  # banners, pinned to the release the adoption record (ADR-0012) names.
+  # banners, pinned to the release the adoption record (ADR-0011) names.
   - repo: https://github.com/dconneely/doc-kit
     rev: 535649c6bb7c26670e215d910f1f99ba2999efb1 # frozen: v0.15.0
     hooks:

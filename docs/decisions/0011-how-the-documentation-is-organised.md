@@ -1,5 +1,5 @@
 ---
-status: "deprecated"
+status: "accepted"
 date: 2026-12-02
 decision-makers: David Conneely
 ---
@@ -18,12 +18,9 @@ register and task notes.
 Two failures had already shaped the structure. A pre-adoption `localonly-BAZLANG-ROADMAP.md`
 accumulated dated "done and removed" notes, and was split into the changelog and decision records.
 [`docs/spec/architecture.md`](../spec/architecture.md) and [`docs/spec/mcp.md`](../spec/mcp.md) have
-carried dated prose in the past. The owner authorised a re-adoption and an ADR review on 2026-10-29;
-the accepted records were amended and combined under that authorisation, with the owner's approval
-recorded in each record.
+carried dated prose in the past.
 
-The structure comes from doc-kit `v0.14.3`. Its decision records are at
-`https://github.com/dconneely/doc-kit/tree/v0.14.3/docs/decisions`.
+The structure comes from doc-kit v0.15.0. Its decision records give the reasons for each rule.
 
 ## Considered Options
 
@@ -42,10 +39,8 @@ Deviations from the kit:
   `lib-repl` are internal libraries with no consumers outside `app-bazlang`.
 - The module READMEs are aliases of `README.md`; the two library READMEs are also each library's
   whole documentation.
-- Accepted decision records are `amendable`: the owner may approve an amendment or a combine, and an
-  absorbed record is deprecated with a link to the survivor. Agents never decide a status.
-- `docs/glossary.md`, `docs/howto.md`, `docs/sources.md` and `docs/archive/` are deliberately
-  absent; the map records why.
+- `docs/glossary.md`, `docs/howto/`, `docs/sources/` and `docs/archive/` are deliberately absent;
+  the map records why.
 - Local `.agents/` tooling is outside the documentation map.
 
 ### Consequences
@@ -63,8 +58,6 @@ Deviations from the kit:
   history.
 - Bad, because the map must name every documentation file, and someone has to keep it so.
 - Bad, because migrating existing documentation proceeds one document at a time, with no end date.
-- Bad, because the `.agents/skills/renumber_reformat/SKILL.md` file is gitignored, so the map cannot
-  name it without naming a file a fresh clone lacks; it stays outside the structure.
 
 ## Confirmation
 

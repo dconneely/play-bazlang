@@ -15,7 +15,7 @@ Index of decision records. Only **accepted** records bind.
 | [ADR-0006](0006-use-antlr-for-the-grammar.md)                               | 2026-11-29 | David Conneely | Use ANTLR 4 for the grammar, instead of a hand-written parser                         | -                                                                                           |
 | [ADR-0008](0008-adopt-prettier-for-markdown-alongside-markdownlint-cli2.md) | 2026-11-28 | David Conneely | Adopt Prettier for Markdown alongside markdownlint-cli2                               | -                                                                                           |
 | [ADR-0009](0009-beep-edge-rounding-filter.md)                               | 2026-09-19 | David Conneely | Band-limit and edge-round `BEEP`'s square wave                                        | -                                                                                           |
-| [ADR-0012](0012-how-the-documentation-is-organised.md)                      | 2026-12-02 | David Conneely | How the documentation is organised                                                    | `prek run doc-kit-check --all-files` passes, and the owner reviews the map and the ADR set. |
+| [ADR-0011](0011-how-the-documentation-is-organised.md)                      | 2026-12-02 | David Conneely | How the documentation is organised                                                    | `prek run doc-kit-check --all-files` passes, and the owner reviews the map and the ADR set. |
 
 ## Non-binding
 
@@ -24,4 +24,3 @@ Index of decision records. Only **accepted** records bind.
 | [ADR-0003](0003-push-based-audio-frames.md)                    | `deprecated` | 2026-10-29 | Push resolved audio frames to `VirtualSpeaker`, rather than a pull/`isPlaying()` model     |
 | [ADR-0007](0007-synchronous-per-call-play-rendering.md)        | `deprecated` | 2026-10-29 | Render `PLAY`/`APLAY` audio synchronously per call; no persistent render thread            |
 | [ADR-0010](0010-answer-the-legacy-mcp-initialize-handshake.md) | `deprecated` | 2026-10-29 | Answer the legacy MCP `initialize` handshake for the tools-only subset, honestly versioned |
-| [ADR-0011](0011-how-the-documentation-is-organised.md)         | `deprecated` | 2026-12-02 | How the documentation is organised                                                         |
