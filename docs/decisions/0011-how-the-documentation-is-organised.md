@@ -1,6 +1,6 @@
 ---
 status: "accepted"
-date: 2026-12-02
+date: 2026-12-13
 decision-makers: David Conneely
 ---
 
@@ -20,7 +20,7 @@ accumulated dated "done and removed" notes, and was split into the changelog and
 [`docs/spec/architecture.md`](../spec/architecture.md) and [`docs/spec/mcp.md`](../spec/mcp.md) have
 carried dated prose in the past.
 
-The structure comes from doc-kit v0.15.0. Its decision records give the reasons for each rule.
+The structure comes from doc-kit v0.17.0. Its decision records give the reasons for each rule.
 
 ## Considered Options
 

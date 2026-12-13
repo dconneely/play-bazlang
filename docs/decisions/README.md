@@ -15,7 +15,7 @@ Index of decision records. Only **accepted** records bind.
 | [ADR-0006](0006-use-antlr-for-the-grammar.md)                               | 2026-11-29 | David Conneely | Use ANTLR 4 for the grammar, instead of a hand-written parser                         | -                                                                                           |
 | [ADR-0008](0008-adopt-prettier-for-markdown-alongside-markdownlint-cli2.md) | 2026-11-28 | David Conneely | Adopt Prettier for Markdown alongside markdownlint-cli2                               | -                                                                                           |
 | [ADR-0009](0009-beep-edge-rounding-filter.md)                               | 2026-09-19 | David Conneely | Band-limit and edge-round `BEEP`'s square wave                                        | -                                                                                           |
-| [ADR-0011](0011-how-the-documentation-is-organised.md)                      | 2026-12-02 | David Conneely | How the documentation is organised                                                    | `prek run doc-kit-check --all-files` passes, and the owner reviews the map and the ADR set. |
+| [ADR-0011](0011-how-the-documentation-is-organised.md)                      | 2026-12-13 | David Conneely | How the documentation is organised                                                    | `prek run doc-kit-check --all-files` passes, and the owner reviews the map and the ADR set. |
 
 ## Non-binding
 

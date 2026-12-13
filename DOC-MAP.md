@@ -73,7 +73,7 @@ description of one.
 | `app-bazlang/README.md`      | **Alias** of `README.md`, scoped to the interpreter module                                                                                                                                               | orientation | rewritten in place | owner, contributor, consumer |
 | `lib-cell/README.md`         | **Alias** of `README.md`, scoped to the library; also its whole documentation                                                                                                                            | orientation | rewritten in place | owner, contributor, consumer |
 | `lib-repl/README.md`         | **Alias** of `README.md`, scoped to the library; also its whole documentation                                                                                                                            | orientation | rewritten in place | owner, contributor, consumer |
-| `AGENTS.md`                  | Routes a coding agent to this map, and names the hazards specific to working here. Routes rather than restates                                                                                           | routing     | rewritten in place | contributor (agents)         |
+| `AGENTS.md`                  | **Loaded every session**. Routes a coding agent to this map, and names the hazards specific to working here                                                                                              | routing     | rewritten in place | contributor (agents)         |
 | `docs/spec/README.md`        | The BazLang behaviour contract; an index over `docs/spec/`, naming the grammar as its machine-readable member. Uses [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119) keywords for requirement strength | behaviour   | rewritten in place | consumer, contributor        |
 | `docs/spec/language.md`      | The language reference: lines, variables, operators, commands, functions, slicing and errors                                                                                                             | behaviour   | rewritten in place | consumer                     |
 | `docs/spec/architecture.md`  | Grammar, Java package and class structure, execution model, and performance-load-bearing patterns; the grammar itself is the machine-readable member                                                     | behaviour   | rewritten in place | contributor                  |
@@ -92,11 +92,11 @@ description of one.
 
 The closed sets used in the artefacts table:
 
-| Property   | Values                                                                                                                                                                |
-| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Content    | `routing`, `orientation`, `behaviour`, `deviation`, `rationale`, `intent`, `history`, `finding`, `vocabulary`, `procedure`, `coverage`, `index`, `source`, `template` |
-| Mutability | `rewritten in place`, `amendable`, `append-only`, `immutable`, `volatile`, `disposable`, `generated`                                                                  |
-| Audience   | one or more of `owner`, `contributor`, `consumer`, `end-user`, `operator`                                                                                             |
+| Property   | Values                                                                                                                                                                               |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Content    | `routing`, `orientation`, `behaviour`, `deviation`, `rationale`, `intent`, `history`, `finding`, `vocabulary`, `procedure`, `coverage`, `index`, `source`, `template`, `instruction` |
+| Mutability | `rewritten in place`, `amendable`, `append-only`, `volatile`, `disposable`, `generated`                                                                                              |
+| Audience   | one or more of `owner`, `contributor`, `consumer`, `end-user`, `operator`                                                                                                            |
 
 ## Lifecycle
 
@@ -179,14 +179,14 @@ says where its facts go meanwhile, so that an agent holding one does not invent 
 
 ## Adding a new kind of document
 
-Before adding one, check it has a **distinct content, mutability and audience** from everything in
-the artefacts table. If it shares all three with an existing document, it is a section or a tag
-within that document. The checker warns about a shared triple.
+Write a fact down only if it will be read more than once and cannot be found by looking at the code,
+configuration or layout. A new document needs a **distinct content, mutability and audience** from
+everything in the artefacts table; sharing all three makes it a section or tag in the other. The
+checker warns about a shared triple. Two files holding different facts of one kind, such as two
+directories' `README.md` files, leave the warning.
 
-The one exception is an **alias**: a file whose entire content points at another artefact, existing
-only because a tool or reader looks for that exact path, such as a module `README.md`. Mark it
-`**Alias**` in its purpose cell, give it the properties of what it points at, and give it nothing of
-its own to say.
-
-If it passes, add it to the layout, artefacts and lifecycle tables in the same commit. A map that
-omits an artefact is worse than no map, because it is believed.
+Two exceptions, each marked in its purpose cell. An `**Alias**` only points at another artefact,
+exists because a tool or reader looks for that path, and takes that artefact's properties. A file a
+tool loads into every session, such as `AGENTS.md`, is `**Loaded every session**`. If it passes, add
+it to the layout, artefacts and lifecycle tables in the same commit. A map that omits an artefact is
+worse than no map, because it is believed.
