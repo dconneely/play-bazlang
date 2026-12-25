@@ -56,7 +56,10 @@ cd "$(dirname "$0")/.."
 
 # No arrays in POSIX sh - append our defaults onto "$@" (the caller's own passthrough args) instead
 # of building a separate list, so nothing is lost or needs re-quoting.
-set -- "$@" --no-progress --method get --max-concurrency 4
+# Small retro-computing sites are often slow or briefly down from GitHub's runner network. These
+# values allow for that while keeping a few dead hosts well inside the workflow's 15-minute limit.
+set -- "$@" --no-progress --method get --max-concurrency 4 \
+  --timeout 30 --max-retries 3 --retry-wait-time 5
 if [ -n "$ACCEPT" ]; then
   set -- "$@" --accept "$ACCEPT"
 fi
